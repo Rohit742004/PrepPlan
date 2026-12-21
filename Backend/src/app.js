@@ -6,10 +6,15 @@ const app = express();
 
 app.use(express.json())
 app.use(cookieParser())
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://prepplan-frontend.onrender.com"
+];
+
 app.use(cors({
-    origin:"https://prepplan-frontend.onrender.com",
-    credentials:true
-}))
+    origin: allowedOrigins,
+    credentials: true
+}));
 
 const authRouter = require("./routes/auth.routes.js")
 const interviewRouter = require("./routes/interview.routes.js")
